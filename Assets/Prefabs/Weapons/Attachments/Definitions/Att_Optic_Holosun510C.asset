@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Optic_Holosun510C
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: optic_holosun510c
+  displayName: Holosun 510C
+  slot: 0
+  prefab: {fileID: 8736107354437841427, guid: 0e649a7ded2470d43bbc9f07fad8ba19, type: 3}
+  compatTags:
+  - AR15_Optic
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 0.9
+    aimTime: 0.95
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uC624\uD508\uD615 \uB808\uB4DC\uB2F7. \uC2DC\uC57C\uAC00 \uB113\uACE0
+    \uC870\uC900\uC774 \uBE60\uB974\uB2E4."

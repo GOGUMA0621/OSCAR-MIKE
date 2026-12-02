@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Stock_M4A1
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: stock_m4a1
+  displayName: "M4A1 \uC2E0\uCD95 \uAC1C\uBA38\uB9AC\uD310"
+  slot: 7
+  prefab: {fileID: 5386043667696663316, guid: 4298d89379daec146b9ae2fbda7a6dd7, type: 3}
+  compatTags:
+  - AR15_Stock
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uD45C\uC900 \uC2E0\uCD95\uD615 \uAC1C\uBA38\uB9AC\uD310."

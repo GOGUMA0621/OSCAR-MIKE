@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Stock_URGI
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: stock_urgi
+  displayName: "URG-I \uAC1C\uBA38\uB9AC\uD310"
+  slot: 7
+  prefab: {fileID: 5156236557294600001, guid: 592af6ade8b7b754396b26348166f354, type: 3}
+  compatTags:
+  - AR15_Stock
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 0.9
+    recoilYaw: 1
+    recoilRecovery: 1.1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1.03
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uACE0\uC815\uD615\uC5D0 \uAC00\uAE4C\uC6B4 \uACAC\uCC29. \uC0C1\uD558
+    \uBC18\uB3D9 \uAC10\uC18C."

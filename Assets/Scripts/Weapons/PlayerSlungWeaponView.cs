@@ -31,6 +31,7 @@ namespace OskarMike.Weapons
         private int localLayer;
         private GameObject model;
         private WeaponDefinition modelDefinition;
+        private AssembledWeapon assembly;
         private bool ownerLayerApplied;
 
         private void Awake()
@@ -71,6 +72,8 @@ namespace OskarMike.Weapons
             }
 
             model.SetActive(true);
+            var mods = loadout.Mods;
+            if (assembly != null && mods != null) assembly.Apply(mods.GetBuild(WeaponSlot.Primary), mods.Catalog);
             Quaternion frame = ChestFrame();
             Vector3 muzzle = frame * (muzzleDirection.sqrMagnitude > 1e-6f ? muzzleDirection.normalized : Vector3.up);
             Vector3 outward = frame * Vector3.back;   // 총 윗면 = 등 바깥
@@ -102,6 +105,7 @@ namespace OskarMike.Weapons
             model.name = definition.DisplayName + " (등)";
             foreach (var c in model.GetComponentsInChildren<Collider>(true)) c.enabled = false;
             foreach (var r in model.GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = ShadowCastingMode.On;
+            assembly = AssembledWeapon.Attach(model, definition, ShadowCastingMode.On);
         }
 
         private void OnDisable()

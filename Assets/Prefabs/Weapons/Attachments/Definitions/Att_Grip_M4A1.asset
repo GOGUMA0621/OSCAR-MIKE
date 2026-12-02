@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Grip_M4A1
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: grip_m4a1
+  displayName: "M4A1 \uC190\uC7A1\uC774"
+  slot: 8
+  prefab: {fileID: 8571844126787951820, guid: bec5cdeb4b17e6c41b0c74944e2b7108, type: 3}
+  compatTags:
+  - AR15_Grip
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uD45C\uC900 A2 \uC190\uC7A1\uC774."

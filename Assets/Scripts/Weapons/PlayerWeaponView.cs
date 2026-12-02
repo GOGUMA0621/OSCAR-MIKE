@@ -70,6 +70,11 @@ namespace OskarMike.Weapons
         private PlayerHealth health;
         private readonly GameObject[] viewModels = new GameObject[2];
         private readonly GameObject[] worldModels = new GameObject[2];
+        // 모델을 만든 무기 정의 (정비대에서 주무장을 바꾸면 다시 만든다)
+        private readonly WeaponDefinition[] viewDefs = new WeaponDefinition[2];
+        private readonly WeaponDefinition[] worldDefs = new WeaponDefinition[2];
+        private readonly AssembledWeapon[] viewAssemblies = new AssembledWeapon[2];
+        private readonly AssembledWeapon[] worldAssemblies = new AssembledWeapon[2];
         private Transform muzzleRoot;
         private Light muzzleLight;
         private GameObject muzzleFlash;
@@ -136,6 +141,38 @@ namespace OskarMike.Weapons
             }
         }
 
+        /// <summary>현재 보이는 3인칭 총의 조립기 (부착물 마커 조회용, 없으면 null).</summary>
+        public AssembledWeapon ActiveWorldAssembly
+        {
+            get
+            {
+                var model = ActiveWorldModel;
+                return model != null ? worldAssemblies[(int)loadout.ActiveSlot] : null;
+            }
+        }
+
+        /// <summary>오너: 현재 보이는 1인칭 총의 조립기 (없거나 숨김이면 null).</summary>
+        public AssembledWeapon ActiveViewAssembly
+        {
+            get
+            {
+                if (loadout == null || !loadout.IsSpawned || loadout.Holstered) return null;
+                int active = (int)loadout.ActiveSlot;
+                var model = active >= 0 && active < viewModels.Length ? viewModels[active] : null;
+                return model != null && model.activeInHierarchy ? viewAssemblies[active] : null;
+            }
+        }
+
+        /// <summary>오너: 1인칭 모델 루트 (렌즈 계산용, 없으면 null).</summary>
+        public Transform ActiveViewModel
+        {
+            get
+            {
+                var a = ActiveViewAssembly;
+                return a != null ? a.transform : null;
+            }
+        }
+
         /// <summary>현재 보이는 3인칭 총 (없거나 숨김이면 null). LateUpdate 에서 손에 맞춰 정렬된다.</summary>
         public Transform ActiveWorldModel
         {
@@ -160,19 +197,42 @@ namespace OskarMike.Weapons
 
             if (owner && !ownerLayerApplied) ApplyOwnerLayer();
 
+            var mods = loadout.Mods;
             for (int i = 0; i < 2; i++)
             {
                 var def = loadout.GetDefinition((WeaponSlot)i);
                 bool isActive = i == active && def != null;
 
-                if (isActive && showView && viewModels[i] == null) viewModels[i] = CreateViewModel(def);
-                if (viewModels[i] != null) viewModels[i].SetActive(isActive && showView);
+                // 정비대에서 무기 자체를 바꿨으면 모델을 다시 만든다
+                if (viewModels[i] != null && viewDefs[i] != def) { Destroy(viewModels[i]); viewModels[i] = null; }
+                if (worldModels[i] != null && worldDefs[i] != def) { Destroy(worldModels[i]); worldModels[i] = null; }
 
-                if (isActive && worldModels[i] == null) worldModels[i] = CreateWorldModel(def);
+                if (isActive && showView && viewModels[i] == null)
+                {
+                    viewModels[i] = CreateViewModel(def);
+                    viewDefs[i] = def;
+                    viewAssemblies[i] = AssembledWeapon.Attach(viewModels[i], def, ShadowCastingMode.Off);
+                }
+                if (viewModels[i] != null)
+                {
+                    viewModels[i].SetActive(isActive && showView);
+                    if (isActive && mods != null && viewAssemblies[i] != null) viewAssemblies[i].Apply(mods.GetBuild((WeaponSlot)i), mods.Catalog);
+                }
+
+                if (isActive && worldModels[i] == null)
+                {
+                    worldModels[i] = CreateWorldModel(def);
+                    worldDefs[i] = def;
+                    worldAssemblies[i] = AssembledWeapon.Attach(worldModels[i], def, ShadowCastingMode.On);
+                }
                 if (worldModels[i] != null)
                 {
                     worldModels[i].SetActive(isActive);
-                    if (isActive) AlignWorldModel(worldModels[i].transform, def);
+                    if (isActive)
+                    {
+                        if (mods != null && worldAssemblies[i] != null) worldAssemblies[i].Apply(mods.GetBuild((WeaponSlot)i), mods.Catalog);
+                        AlignWorldModel(worldModels[i].transform, def);
+                    }
                 }
             }
 
@@ -185,7 +245,16 @@ namespace OskarMike.Weapons
                 float reloadDip = loadout.IsReloading ? Mathf.Sin(loadout.ReloadProgress * Mathf.PI) * 0.12f : 0f;
                 // 조준: 허리 위치 → 가늠자 위치 (부드러운 S 곡선)
                 float aim = Mathf.SmoothStep(0f, 1f, loadout.AimBlend);
-                activeDef.GetAimPose(out Vector3 aimPos, out Quaternion aimRot);
+                Vector3 aimPos;
+                Quaternion aimRot;
+                var assembly = viewAssemblies[active];
+                if (assembly != null && activeDef.HasAttachmentSlots)
+                {
+                    // 부착물(조준경·가늠자)이 바꾼 조준선에 맞춘다
+                    assembly.ResolveSightLine(out Vector3 rear, out Vector3 front);
+                    activeDef.GetAimPose(rear, front, out aimPos, out aimRot);
+                }
+                else activeDef.GetAimPose(out aimPos, out aimRot);
                 Vector3 basePos = Vector3.Lerp(activeDef.ViewOffset, aimPos, aim);
                 Quaternion baseRot = Quaternion.Slerp(activeDef.ViewRotation, aimRot, aim);
                 view.transform.localPosition = basePos
@@ -196,7 +265,7 @@ namespace OskarMike.Weapons
                     * Quaternion.Euler(-kickPitchDegrees * kickRatio * Mathf.Lerp(1f, activeDef.AimKickMultiplier, aim) - reloadDip * 120f, 0f, 0f);
             }
 
-            ApplyAimCamera(showView ? activeDef : null);
+            ApplyAimCamera(showView && activeDef != null ? loadout.ActiveStats : null);
 
             if (muzzleRoot != null && muzzleRoot.gameObject.activeSelf && Time.time >= muzzleUntil) muzzleRoot.gameObject.SetActive(false);
         }
@@ -205,20 +274,22 @@ namespace OskarMike.Weapons
         /// 오너 카메라 조준 연출: 시야각 확대 + 확대 비율 × 설정 감도만큼 시점 감도 감소.
         /// def == null 이면 기본값으로 되돌린다.
         /// </summary>
-        private void ApplyAimCamera(WeaponDefinition def)
+        private void ApplyAimCamera(WeaponEffectiveStats stats)
         {
-            float blend = def != null ? Mathf.SmoothStep(0f, 1f, loadout.AimBlend) : 0f;
+            float blend = stats != null && stats.Definition != null ? Mathf.SmoothStep(0f, 1f, loadout.AimBlend) : 0f;
             if (blend <= 0f)
             {
                 ResetAimCamera();
                 return;
             }
-            float fov = Mathf.Lerp(baseFov, def.AimFov, blend);
+            float fov = Mathf.Lerp(baseFov, stats.AimFov, blend);
             if (ownerCamera != null) ownerCamera.fieldOfView = fov;
             if (controller != null)
             {
-                // 화면이 확대된 만큼 같은 손 움직임에 같은 화면상 거리로 움직이도록 tan 비율로 보정
-                float zoomRatio = Mathf.Tan(def.AimFov * 0.5f * Mathf.Deg2Rad) / Mathf.Tan(baseFov * 0.5f * Mathf.Deg2Rad);
+                // 화면이 확대된 만큼 같은 손 움직임에 같은 화면상 거리로 움직이도록 tan 비율로 보정.
+                // 배율 조준경은 렌즈 안이 magnification 배 더 확대되어 보이므로 그만큼 더 낮춘다.
+                float zoomRatio = Mathf.Tan(stats.AimFov * 0.5f * Mathf.Deg2Rad) / Mathf.Tan(baseFov * 0.5f * Mathf.Deg2Rad)
+                                  / Mathf.Max(1f, stats.Magnification);
                 float aimSensitivity = zoomRatio * OskarMike.Core.GameSettings.AimSensitivity;
                 controller.LookSensitivityMultiplier = Mathf.Lerp(1f, aimSensitivity, blend);
             }
@@ -273,10 +344,13 @@ namespace OskarMike.Weapons
 
             // 오너는 1인칭 총구, 원격은 3인칭 총구에서 플래시 + 궤적. 탄착 효과는 궤적이 도착할 때 재생.
             GameObject model = loadout.IsOwner ? viewModels[active] : worldModels[active];
+            var assembly = loadout.IsOwner ? viewAssemblies[active] : worldAssemblies[active];
             bool tracerLaunched = false;
             if (model != null)
             {
                 Vector3 local = loadout.IsOwner ? def.ViewMuzzle : def.WorldMuzzle;
+                // 소염기·소음기 부착물이 총구 위치를 바꿀 수 있다
+                if (assembly != null && assembly.TryGetMuzzle(out Vector3 attachmentMuzzle)) local = attachmentMuzzle;
                 Flash(model.transform, local);
                 tracerLaunched = LaunchTracer(model.transform.TransformPoint(local), impact);
             }

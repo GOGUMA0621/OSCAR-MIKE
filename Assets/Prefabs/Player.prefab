@@ -168,6 +168,9 @@ GameObject:
   - component: {fileID: 4971983337802898824}
   - component: {fileID: 5065210811225296849}
   - component: {fileID: 8440147427325171144}
+  - component: {fileID: 7475432580014816698}
+  - component: {fileID: 6794949096767555991}
+  - component: {fileID: 5054578556246104554}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -442,7 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Network.Player.PlayerNetworkController
   ShowTopMostFoldoutHeaderGroup: 1
-  speedWalkStand: 1
+  speedWalkStand: 3.5
   speedTacticalWalkStand: 3.3
   speedFullSprintStand: 5
   speedWalkCrouch: 0.7
@@ -500,7 +503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Network.Player.PlayerStamina
   ShowTopMostFoldoutHeaderGroup: 1
-  maxStamina: 100
+  maxStamina: 500
   recoverRate: 10
   drainFullSprint: 30
   drainOverweightWalk: 5
@@ -945,6 +948,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.AI.Testing.EnemyAITestPlayer
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &7475432580014816698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8097309021167318534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0ca742db0117a84586bc0c9d123139b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.PlayerWeaponLowerBodyAnimator
+  animator: {fileID: 6266598293578072818}
+  sprintFadeStart: 3.6
+  sprintFadeEnd: 4.4
+  actionBlendSpeed: 10
+--- !u!114 &6794949096767555991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8097309021167318534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a10695e47c9023a4b85546f72f453de9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.PlayerWeaponMods
+  ShowTopMostFoldoutHeaderGroup: 1
+  catalog: {fileID: 11400000, guid: 2fce55b9635009642ba4964ba506c838, type: 2}
+  benchRange: 4
+--- !u!114 &5054578556246104554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8097309021167318534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3482d74993e78684ebdabf4b93cb9425, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.ScopeLensView
+  resolution: 512
+  enableBlend: 0.35
+  nearPastLens: 0.3
 --- !u!1001 &548867802774830947
 PrefabInstance:
   m_ObjectHideFlags: 0

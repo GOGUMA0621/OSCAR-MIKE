@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Sight_URGI_Front
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: sight_urgi_front
+  displayName: "URG-I \uC608\uBE44 \uAC00\uB2A0\uC1E0 (\uC811\uD798)"
+  slot: 2
+  prefab: {fileID: 4058856336824506872, guid: a6503540db44d2043a7188e0967e6e7b, type: 3}
+  compatTags:
+  - URGI_FrontSight
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uC811\uC5B4 \uB454 \uC608\uBE44 \uAC00\uB2A0\uC1E0. \uC678\uD615\uC6A9."

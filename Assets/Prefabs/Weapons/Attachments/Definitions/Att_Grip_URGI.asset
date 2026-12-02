@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Grip_URGI
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: grip_urgi
+  displayName: "URG-I \uC190\uC7A1\uC774"
+  slot: 8
+  prefab: {fileID: 3704229256438646543, guid: 13bda985f7eb2e64fb53cd7f9d715786, type: 3}
+  compatTags:
+  - AR15_Grip
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 0.95
+    aimMoveSpeed: 1
+    drawTime: 0.95
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uAC01\uB3C4\uAC00 \uC120 \uC190\uC7A1\uC774. \uC870\uC900\uC774
+    \uC870\uAE08 \uBE60\uB974\uB2E4."

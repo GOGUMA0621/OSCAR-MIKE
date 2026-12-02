@@ -71,6 +71,13 @@ namespace OskarMike.Weapons
             {
                 targetPosition = gun.position + gun.rotation * def.SupportHandOffset;
                 targetFrame = gun.rotation * def.SupportHandRotation;
+                // 앞손잡이 부착물이 왼손 위치를 정하면 그것을 쓴다
+                var assembly = view.ActiveWorldAssembly;
+                if (assembly != null && assembly.TryGetSupportGrip(out Vector3 gripLocal, out Quaternion gripRotation))
+                {
+                    targetPosition = gun.TransformPoint(gripLocal);
+                    targetFrame = gun.rotation * gripRotation;
+                }
                 if (strapBlend > 0f)
                 {
                     targetPosition = Vector3.Lerp(targetPosition, strapPosition, strapBlend);

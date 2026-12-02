@@ -63,7 +63,7 @@ namespace OskarMike.UI
             if (def == null) ammoLabel.text = "무장 없음";
             else
             {
-                string magColor = ammo.Magazine == 0 ? "#FF6060" : ammo.Magazine <= def.MagazineSize / 4 ? "#FFC860" : "#FFFFFF";
+                string magColor = ammo.Magazine == 0 ? "#FF6060" : ammo.Magazine <= loadout.ActiveStats.MagazineSize / 4 ? "#FFC860" : "#FFFFFF";
                 string status = loadout.IsReloading ? "\n<size=70%>재장전 중...</size>"
                     : ammo.Magazine == 0 ? (ammo.Reserve > 0 ? "\n<size=70%>[R] 재장전</size>" : "\n<size=70%>탄약 없음</size>")
                     : string.Empty;

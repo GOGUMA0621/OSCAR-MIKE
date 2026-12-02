@@ -135,6 +135,8 @@ namespace OskarMike.Weapons
         private Camera localCamera;
         private WeaponRecoil recoil;
         private PlayerStamina stamina;
+        private PlayerWeaponMods mods;
+        private readonly WeaponEffectiveStats[] fallbackStats = new WeaponEffectiveStats[2];
 
 #if ENABLE_INPUT_SYSTEM
         private PlayerInput playerInput;
@@ -190,8 +192,8 @@ namespace OskarMike.Weapons
         {
             get
             {
-                var def = ActiveDefinition;
-                return aiming.Value && def != null ? def.AimMoveSpeedMultiplier : 1f;
+                var stats = ActiveStats;
+                return aiming.Value && stats.Definition != null ? stats.AimMoveSpeedMultiplier : 1f;
             }
         }
         public bool AllowFullSprint => !aiming.Value;
@@ -201,13 +203,32 @@ namespace OskarMike.Weapons
         {
             get
             {
-                var def = ActiveDefinition;
-                if (!reloading.Value || def == null) return 0f;
-                return Mathf.Clamp01((float)((Time.timeAsDouble - localReloadStartedAt) / def.ReloadTime));
+                var stats = ActiveStats;
+                if (!reloading.Value || stats.Definition == null) return 0f;
+                return Mathf.Clamp01((float)((Time.timeAsDouble - localReloadStartedAt) / stats.ReloadTime));
             }
         }
 
-        public WeaponDefinition GetDefinition(WeaponSlot slot) => slot == WeaponSlot.Primary ? primary : secondary;
+        /// <summary>슬롯의 무기 정의 (주무장은 정비대에서 고른 무기가 우선).</summary>
+        public WeaponDefinition GetDefinition(WeaponSlot slot)
+        {
+            if (mods != null) return mods.ResolveDefinition(slot);
+            return slot == WeaponSlot.Primary ? primary : secondary;
+        }
+
+        /// <summary>부착물을 반영한 스탯 (정의가 없으면 Definition == null).</summary>
+        public WeaponEffectiveStats GetStats(WeaponSlot slot)
+        {
+            if (mods != null) return mods.GetStats(slot);
+            int i = slot == WeaponSlot.Primary ? 0 : 1;
+            var def = GetDefinition(slot);
+            if (fallbackStats[i] == null || fallbackStats[i].Definition != def)
+                fallbackStats[i] = new WeaponEffectiveStats(def, default, null);
+            return fallbackStats[i];
+        }
+
+        public WeaponEffectiveStats ActiveStats => GetStats(activeSlot.Value);
+        public PlayerWeaponMods Mods => mods;
         public WeaponAmmo GetAmmo(WeaponSlot slot) => slot == WeaponSlot.Primary ? primaryAmmo.Value : secondaryAmmo.Value;
         private NetworkVariable<WeaponAmmo> AmmoVariable(WeaponSlot slot) => slot == WeaponSlot.Primary ? primaryAmmo : secondaryAmmo;
 
@@ -223,6 +244,8 @@ namespace OskarMike.Weapons
             localCamera = GetComponentInChildren<Camera>(true);
             recoil = GetComponent<WeaponRecoil>();
             stamina = GetComponent<PlayerStamina>();
+            mods = GetComponent<PlayerWeaponMods>();
+            if (mods != null) mods.SetFallbacks(primary, secondary);
 #if ENABLE_INPUT_SYSTEM
             playerInput = GetComponent<PlayerInput>();
 #endif
@@ -232,9 +255,10 @@ namespace OskarMike.Weapons
         {
             if (IsServer)
             {
-                primaryAmmo.Value = primary != null ? new WeaponAmmo(primary.MagazineSize, primary.StartingReserve) : default;
-                secondaryAmmo.Value = secondary != null ? new WeaponAmmo(secondary.MagazineSize, secondary.StartingReserve) : default;
-                activeSlot.Value = primary != null ? WeaponSlot.Primary : WeaponSlot.Secondary;
+                if (mods != null) mods.ServerInitialize();
+                primaryAmmo.Value = StartingAmmo(WeaponSlot.Primary);
+                secondaryAmmo.Value = StartingAmmo(WeaponSlot.Secondary);
+                activeSlot.Value = GetDefinition(WeaponSlot.Primary) != null ? WeaponSlot.Primary : WeaponSlot.Secondary;
                 reloading.Value = false;
                 serverReadyAt = serverNextFireAt = 0;
             }
@@ -302,8 +326,7 @@ namespace OskarMike.Weapons
                 return;
             }
 
-            var def = ActiveDefinition;
-            float draw = def != null ? def.DrawTime : 0f;
+            float draw = ActiveStats.DrawTime;
             shotIndex = 0;
             localReadyAt = now + draw;
             if (IsServer) serverReadyAt = now + draw;
@@ -326,6 +349,7 @@ namespace OskarMike.Weapons
             if (reloadAction != null && reloadAction.WasPressedThisFrame()) RequestReload();
 
             var def = ActiveDefinition;
+            var stats = ActiveStats;
             if (fireAction == null || def == null) return;
             bool wantsFire = def.Automatic ? fireAction.IsPressed() : fireAction.WasPressedThisFrame();
             if (!wantsFire || Cursor.lockState != CursorLockMode.Locked) return;
@@ -344,7 +368,7 @@ namespace OskarMike.Weapons
 
             // 카메라 방향에는 이미 리코일이 반영돼 있다. 퍼짐은 오너가 계산해 보낸다 → 로컬 트레이서와 서버 판정 방향이 일치.
             Transform eye = localCamera != null ? localCamera.transform : transform;
-            Vector3 dir = ApplySpread(eye.forward, def.SpreadAt(shotIndex) * SpreadMultiplier());
+            Vector3 dir = ApplySpread(eye.forward, stats.SpreadAt(shotIndex, aimBlend) * SpreadMultiplier());
             ShotImpact impact = Trace(eye.position, dir, def.Range, out _);
             FireServerRpc(eye.position, dir);
             ShotFired?.Invoke(true, impact);
@@ -352,9 +376,9 @@ namespace OskarMike.Weapons
             // 다음 발을 위한 반동: 곡선(n+1) - 곡선(n) + 무작위 좌우
             if (recoil != null)
             {
-                Vector2 kick = def.RecoilKick(shotIndex);
-                kick.y += UnityEngine.Random.Range(-def.RecoilRandomYaw, def.RecoilRandomYaw);
-                recoil.Kick(kick, def.RecoilReturnRatio, def.RecoilRecovery);
+                Vector2 kick = stats.RecoilKick(shotIndex);
+                kick.y += UnityEngine.Random.Range(-stats.RecoilRandomYaw, stats.RecoilRandomYaw);
+                recoil.Kick(kick, def.RecoilReturnRatio, stats.RecoilRecovery);
             }
             shotIndex++;
             lastLocalShotAt = now;
@@ -392,7 +416,7 @@ namespace OskarMike.Weapons
 
             // 재장전·전환·질주·파쿠르 중에는 조준 연출을 풀었다가, 끝나면 (요청이 유지되는 한) 다시 조준
             bool visual = want && !reloading.Value && !IsDrawing && MovementAllowsFire();
-            float duration = def != null ? def.AimTime : 0.15f;
+            float duration = def != null ? ActiveStats.AimTime : 0.15f;
             aimBlend = Mathf.MoveTowards(aimBlend, visual ? 1f : 0f, Time.deltaTime / Mathf.Max(0.01f, duration));
         }
 
@@ -415,9 +439,9 @@ namespace OskarMike.Weapons
 
         private void RequestReload()
         {
-            var def = ActiveDefinition;
+            var stats = ActiveStats;
             var ammo = ActiveAmmo;
-            if (def == null || reloading.Value || ammo.Magazine >= def.MagazineSize || ammo.Reserve <= 0) return;
+            if (stats.Definition == null || reloading.Value || ammo.Magazine >= stats.MagazineSize || ammo.Reserve <= 0) return;
             ReloadServerRpc();
         }
 
@@ -446,12 +470,12 @@ namespace OskarMike.Weapons
         private void ReloadServerRpc()
         {
             if (!IsSpawned || IsDead || reloading.Value || Holstered) return;
-            var def = ActiveDefinition;
-            if (def == null || Time.timeAsDouble < serverReadyAt) return;
+            var stats = ActiveStats;
+            if (stats.Definition == null || Time.timeAsDouble < serverReadyAt) return;
             var ammo = ActiveAmmo;
-            if (ammo.Magazine >= def.MagazineSize || ammo.Reserve <= 0) return;
+            if (ammo.Magazine >= stats.MagazineSize || ammo.Reserve <= 0) return;
             reloading.Value = true;
-            serverReloadEndAt = Time.timeAsDouble + def.ReloadTime;
+            serverReloadEndAt = Time.timeAsDouble + stats.ReloadTime;
         }
 
         [ServerRpc]
@@ -505,17 +529,17 @@ namespace OskarMike.Weapons
             if (Holstered && aiming.Value) aiming.Value = false;
 
             // 더플백 착용 시 주무장 → 보조무장 강제 전환
-            if (activeSlot.Value == WeaponSlot.Primary && PrimaryBlocked && secondary != null)
+            if (activeSlot.Value == WeaponSlot.Primary && PrimaryBlocked && GetDefinition(WeaponSlot.Secondary) != null)
                 ServerSwitchTo(WeaponSlot.Secondary);
 
             if (reloading.Value && Time.timeAsDouble >= serverReloadEndAt)
             {
-                var def = ActiveDefinition;
+                var stats = ActiveStats;
                 var ammoVar = AmmoVariable(activeSlot.Value);
                 var ammo = ammoVar.Value;
-                if (def != null)
+                if (stats.Definition != null)
                 {
-                    int amount = Mathf.Min(def.MagazineSize - ammo.Magazine, ammo.Reserve);
+                    int amount = Mathf.Min(stats.MagazineSize - ammo.Magazine, ammo.Reserve);
                     if (amount > 0) ammoVar.Value = new WeaponAmmo(ammo.Magazine + amount, ammo.Reserve - amount);
                 }
                 reloading.Value = false;
@@ -528,7 +552,39 @@ namespace OskarMike.Weapons
             if (def == null || slot == activeSlot.Value) return;
             reloading.Value = false;
             activeSlot.Value = slot;
-            serverReadyAt = Time.timeAsDouble + def.DrawTime;
+            serverReadyAt = Time.timeAsDouble + GetStats(slot).DrawTime;
+        }
+
+        private WeaponAmmo StartingAmmo(WeaponSlot slot)
+        {
+            var stats = GetStats(slot);
+            return stats.Definition != null ? new WeaponAmmo(stats.MagazineSize, stats.Definition.StartingReserve) : default;
+        }
+
+        /// <summary>
+        /// 서버: 정비대에서 구성이 바뀐 뒤 탄약을 맞춘다.
+        /// 무기 자체가 바뀌면 새 무기 기본 탄약으로, 탄창 용량만 바뀌면 넘치는 탄을 예비탄으로 돌린다.
+        /// </summary>
+        public void ServerOnBuildChanged(WeaponSlot slot, bool weaponChanged, int previousMagazineSize)
+        {
+            if (!IsServer) return;
+            var ammoVar = AmmoVariable(slot);
+            if (weaponChanged)
+            {
+                ammoVar.Value = StartingAmmo(slot);
+            }
+            else
+            {
+                int size = GetStats(slot).MagazineSize;
+                var ammo = ammoVar.Value;
+                if (size != previousMagazineSize && ammo.Magazine > size)
+                    ammoVar.Value = new WeaponAmmo(size, ammo.Reserve + (ammo.Magazine - size));
+            }
+            if (slot == activeSlot.Value)
+            {
+                reloading.Value = false;
+                serverReadyAt = Time.timeAsDouble + GetStats(slot).DrawTime;
+            }
         }
 
         private bool MovementAllowsFire()
@@ -672,7 +728,7 @@ namespace OskarMike.Weapons
             get
             {
                 var def = ActiveDefinition;
-                return def != null ? def.SpreadAt(ShotIndex) * SpreadMultiplier() : 0f;
+                return def != null ? ActiveStats.SpreadAt(ShotIndex, aimBlend) * SpreadMultiplier() : 0f;
             }
         }
 
@@ -690,16 +746,15 @@ namespace OskarMike.Weapons
                 if (action == PlayerActionState.Jumping || action == PlayerActionState.Falling) m *= spreadAirborneMultiplier;
             }
             if (stamina != null && stamina.ShouldSway) m *= spreadSwayMultiplier;
-            var def = ActiveDefinition;
-            if (def != null) m *= Mathf.Lerp(1f, def.AimSpreadMultiplier, aimBlend);
+            var stats = ActiveStats;
+            if (stats.Definition != null) m *= Mathf.Lerp(1f, stats.AimSpreadMultiplier, aimBlend);
             return m;
         }
 
         private void OnActiveSlotChanged(WeaponSlot previous, WeaponSlot current)
         {
             shotIndex = 0;
-            var def = GetDefinition(current);
-            localReadyAt = Time.timeAsDouble + (def != null ? def.DrawTime : 0f);
+            localReadyAt = Time.timeAsDouble + GetStats(current).DrawTime;
             ActiveSlotChanged?.Invoke(current);
         }
 

@@ -110,13 +110,13 @@ MonoBehaviour:
   startingReserve: 51
   reloadTime: 1.6
   drawTime: 0.35
-  viewModelPrefab: {fileID: 3196047605060955953, guid: 3b83f5e12692efa498def7d6ac897ba5, type: 3}
-  viewOffset: {x: 0.13, y: -0.11, z: 0.4}
+  viewModelPrefab: {fileID: 6033164838097196175, guid: 40ac4eae841eedc48a72196b97bccb61, type: 3}
+  viewOffset: {x: 0.13, y: -0.15803985, z: 0.4085481}
   viewEuler: {x: 0, y: 0, z: 0}
-  viewMuzzle: {x: 0, y: 0.005, z: 0.108}
+  viewMuzzle: {x: -1.0810815e-10, y: 0.05316485, z: 0.102151915}
   viewKick: 0.05
-  sightRear: {x: 0.0001, y: 0.0155, z: -0.0731}
-  sightFront: {x: 0, y: 0.0152, z: 0.0811}
+  sightRear: {x: 0.00010249989, y: 0.06392735, z: -0.08347558}
+  sightFront: {x: -1.0810815e-10, y: 0.06361985, z: 0.07457941}
   aimEyeRelief: 0.26
   aimViewOffset: {x: 0, y: -0.016, z: 0.32}
   aimFov: 55
@@ -124,13 +124,13 @@ MonoBehaviour:
   aimSpreadMultiplier: 0.5
   aimMoveSpeedMultiplier: 0.75
   aimKickMultiplier: 0.5
-  worldModelPrefab: {fileID: 3196047605060955953, guid: 3b83f5e12692efa498def7d6ac897ba5, type: 3}
-  worldOffset: {x: 0, y: 0.02, z: 0.06}
+  worldModelPrefab: {fileID: 6033164838097196175, guid: 40ac4eae841eedc48a72196b97bccb61, type: 3}
+  worldOffset: {x: 1.0810815e-10, y: -0.028039854, z: 0.06854808}
   worldEuler: {x: 0, y: 0, z: 0}
-  worldMuzzle: {x: 0, y: 0.005, z: 0.108}
+  worldMuzzle: {x: -1.0810815e-10, y: 0.05316485, z: 0.102151915}
   useHandGrip: 1
-  handGripOffset: {x: 0.0639, y: 0.0231, z: 0.1696}
+  handGripOffset: {x: 0.016609598, y: 0.030478375, z: 0.17909083}
   handGripEuler: {x: 350.05887, y: 2.5406604, z: 262.8341}
   useSupportHandIK: 1
-  supportHandOffset: {x: -0.102, y: -0.133, z: -0.12}
+  supportHandOffset: {x: -0.10455, y: -0.08828515, z: -0.13154808}
   supportHandEuler: {x: 0.6, y: 49.2, z: 158.3}

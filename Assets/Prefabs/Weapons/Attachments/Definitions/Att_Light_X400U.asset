@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Light_X400U
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: light_x400u
+  displayName: SureFire X400U
+  slot: 6
+  prefab: {fileID: 5039962721553500282, guid: ad4f709b49350534282c11336a708a0b, type: 3}
+  compatTags:
+  - URGI_RailSide
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 0.88
+    aimSpread: 1
+    aimTime: 1.04
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uB77C\uC774\uD2B8 + \uB808\uC774\uC800. \uC9C0\uD5A5 \uC0AC\uACA9
+    \uD37C\uC9D0 \uC57D\uAC04 \uAC10\uC18C, \uC870\uAE08 \uBB34\uAC81\uB2E4."

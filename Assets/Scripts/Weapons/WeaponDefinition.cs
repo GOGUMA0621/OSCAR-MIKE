@@ -108,6 +108,41 @@ namespace OskarMike.Weapons
         [Tooltip("총 모델 기준 왼손 '손 프레임' 회전 (+Z = 손목→중지 뿌리, +Y = 손바닥 법선 계열)")]
         [SerializeField] private Vector3 supportHandEuler = Vector3.zero;
 
+        [Header("부착물 (모딩)")]
+        [Tooltip("이 무기의 부착물 슬롯. 비우면 모딩 불가 (기존 동작). 조준선·총구·왼손 위치는 부착물의 WeaponPointMarker 가 있으면 그것을 우선한다.")]
+        [SerializeField] private WeaponAttachmentSlotConfig[] attachmentSlots = System.Array.Empty<WeaponAttachmentSlotConfig>();
+
+        public WeaponAttachmentSlotConfig[] AttachmentSlots => attachmentSlots;
+        public bool HasAttachmentSlots => attachmentSlots != null && attachmentSlots.Length > 0;
+
+        public WeaponAttachmentSlotConfig FindSlot(WeaponAttachmentSlot slotType)
+        {
+            if (attachmentSlots == null) return null;
+            foreach (var s in attachmentSlots) if (s != null && s.slot == slotType) return s;
+            return null;
+        }
+
+        /// <summary>
+        /// 부착물로 바뀐 조준선(모델 기준 rear→front)에 대한 조준 자세. 눈은 항상 같은 뺨 위치(기본 가늠자 - aimEyeRelief)에 두고
+        /// 조준선만 그 눈을 지나도록 총을 옮긴다 → 조준경 위치·높이가 달라도 개머리판이 얼굴을 뚫지 않는다.
+        /// </summary>
+        public void GetAimPose(Vector3 rear, Vector3 front, out Vector3 position, out Quaternion rotation)
+        {
+            Vector3 line = front - rear;
+            if (line.sqrMagnitude < 1e-8f || Mathf.Abs(line.z) < 1e-5f)
+            {
+                GetAimPose(out position, out rotation);
+                return;
+            }
+            Vector3 dir = line.normalized;
+            rotation = Quaternion.Inverse(Quaternion.LookRotation(dir, Vector3.up));
+            float weldZ = HasSightLine
+                ? sightRear.z - aimEyeRelief * (sightFront - sightRear).normalized.z
+                : rear.z - aimEyeRelief;
+            Vector3 eye = rear + dir * ((weldZ - rear.z) / dir.z);
+            position = -(rotation * eye);
+        }
+
         public string WeaponId => weaponId;
         public string DisplayName => displayName;
         public WeaponSlot Slot => slot;
