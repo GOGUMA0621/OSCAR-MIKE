@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf942f954465350498b99df963e0aa76, type: 3}
   m_Name: Room_VipLounge
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.MapGeneration.RoomConfig
-  displayName: VIP 라운지
-  prefab: {fileID: 0}
-  size: {x: 3, y: 3}
+  displayName: "VIP \uB77C\uC6B4\uC9C0"
+  prefab: {fileID: 5704558823094392537, guid: eb55a6b7c4234c446b208403253380cb, type: 3}
+  size: {x: 6, y: 6}
   weight: 1
   roomType: 0
   lootZone: {fileID: 11400000, guid: 320923a08e264630bc68fcc50f3dc403, type: 2}

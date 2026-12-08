@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf942f954465350498b99df963e0aa76, type: 3}
   m_Name: Room_CountRoom
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.MapGeneration.RoomConfig
-  displayName: 카운트 룸 (현금 집계실)
-  prefab: {fileID: 0}
-  size: {x: 3, y: 2}
+  displayName: "\uCE74\uC6B4\uD2B8 \uB8F8 (\uD604\uAE08 \uC9D1\uACC4\uC2E4)"
+  prefab: {fileID: 6028484201003161468, guid: f520db68124ae7d46925c1812153937a, type: 3}
+  size: {x: 6, y: 4}
   weight: 1
   roomType: 0
   lootZone: {fileID: 11400000, guid: c4052bc462884c7d8122da8c271eee7a, type: 2}

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf942f954465350498b99df963e0aa76, type: 3}
   m_Name: Room_TheCage
   m_EditorClassIdentifier: Assembly-CSharp::OskarMike.MapGeneration.RoomConfig
-  displayName: 더 케이지 (금고)
-  prefab: {fileID: 0}
-  size: {x: 3, y: 3}
+  displayName: "\uB354 \uCF00\uC774\uC9C0 (\uAE08\uACE0)"
+  prefab: {fileID: 1720257158309282852, guid: 9fb926fdec5cc3b4fb2ac590241494d8, type: 3}
+  size: {x: 6, y: 6}
   weight: 1
   roomType: 2
   lootZone: {fileID: 11400000, guid: 445cc8dc7e8c48fc87e42948747cac0e, type: 2}

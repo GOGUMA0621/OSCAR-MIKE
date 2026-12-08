@@ -13,6 +13,7 @@ namespace OskarMike.Items
             public Quaternion rotation;
             public LootZoneProfile zone;
             public int weight;
+            public LootPointTier tier;
         }
 
         [Header("References")]
@@ -20,6 +21,8 @@ namespace OskarMike.Items
         [SerializeField] private LootTable lootTable;
         [SerializeField] private LootZoneProfile fallbackZone;
         [SerializeField] private LootEconomyProfile economyProfile;
+        [Tooltip("LootPointTier.Supply 포인트가 쓰는 존(탄약·회복제 위주). 비어 있으면 방 존을 씁니다.")]
+        [SerializeField] private LootZoneProfile supplyZone;
 
         [Header("Prototype Fallback")]
         [Tooltip("방 프리팹에 LootSpawnPoint가 없을 때 테스트용 위치를 계산합니다.")]
@@ -86,7 +89,7 @@ namespace OskarMike.Items
                 candidates.RemoveAt(candidateIndex);
 
                 int remaining = Mathf.Max(0, upperTarget - totalValue);
-                if (!lootTable.TryRoll(random, candidate.zone, economyProfile, remaining,
+                if (!TryRollFor(candidate, random, remaining,
                         out LootItemDefinition definition, out byte valueSteps, out int value))
                     continue;
 
@@ -133,7 +136,8 @@ namespace OskarMike.Items
                         position = points[i].transform.position,
                         rotation = points[i].transform.rotation,
                         zone = zone,
-                        weight = zone.BudgetWeight * points[i].SelectionWeight
+                        weight = zone.BudgetWeight * points[i].SelectionWeight,
+                        tier = points[i].Tier
                     });
                 }
 
@@ -141,6 +145,32 @@ namespace OskarMike.Items
                     AddFallbackCandidates(result, mapGenerator.GetRoomBounds(roomIndex), room.worldPos.y, zone, random);
             }
             return result;
+        }
+
+        // Supply spots roll from supplyZone; HighValue spots roll twice and keep the higher value step.
+        private bool TryRollFor(SpawnCandidate candidate, System.Random random, int remaining,
+            out LootItemDefinition definition, out byte valueSteps, out int value)
+        {
+            LootZoneProfile zone = candidate.tier == LootPointTier.Supply && supplyZone != null
+                ? supplyZone
+                : candidate.zone;
+
+            bool ok = lootTable.TryRoll(random, zone, economyProfile, remaining,
+                out definition, out valueSteps, out value);
+            if (candidate.tier != LootPointTier.HighValue)
+                return ok;
+
+            if (lootTable.TryRoll(random, zone, economyProfile, remaining,
+                    out LootItemDefinition second, out byte secondSteps, out int secondValue)
+                && (!ok || secondSteps > valueSteps))
+            {
+                definition = second;
+                valueSteps = secondSteps;
+                value = secondValue;
+                ok = true;
+            }
+
+            return ok;
         }
 
         private void AddFallbackCandidates(List<SpawnCandidate> candidates, Bounds bounds, float floorY,
@@ -162,7 +192,8 @@ namespace OskarMike.Items
                         Mathf.Lerp(minZ, maxZ, (float)random.NextDouble())),
                     rotation = Quaternion.Euler(0f, (float)random.NextDouble() * 360f, 0f),
                     zone = zone,
-                    weight = zone.BudgetWeight
+                    weight = zone.BudgetWeight,
+                    tier = LootPointTier.Standard
                 });
             }
         }

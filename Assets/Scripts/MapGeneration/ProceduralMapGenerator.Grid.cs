@@ -197,6 +197,55 @@ namespace OskarMike.MapGeneration
                 $"Lobby=room {LobbyRoomIndex}, ServerRoom=room {ServerRoomIndex}, Seed={EffectiveSeed}.");
         }
 
+        // Keeps the prefab link in edit mode so a map saved in the scene stays small
+        // and picks up rebuilt room prefabs.
+        private static GameObject InstantiateRoomPrefab(GameObject prefab, Vector3 position, Transform parent)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                var instance = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, parent);
+                instance.transform.SetPositionAndRotation(position, Quaternion.identity);
+                return instance;
+            }
+#endif
+            return Instantiate(prefab, position, Quaternion.identity, parent);
+        }
+
+        // Opens the doorway on each room side that a corridor ends at; all other sides stay walled.
+        private void ApplyRoomDoorways()
+        {
+            var doorways = new RoomDoorways[placedRooms.Count];
+            for (int i = 0; i < placedRooms.Count; i++)
+            {
+                GameObject instance = placedRooms[i].instance;
+                if (instance == null) continue;
+                doorways[i] = instance.GetComponent<RoomDoorways>();
+                if (doorways[i] == null) continue;
+                doorways[i].CloseAll();
+                if (!Mathf.Approximately(doorways[i].builtCellSize, cellSize))
+                {
+                    Debug.LogWarning($"[MapGen] Room prefab '{instance.name}' was built for cellSize " +
+                                     $"{doorways[i].builtCellSize}, but the generator uses {cellSize}. Walls will not line up.");
+                }
+            }
+
+            foreach (CorridorData corridor in corridors)
+            {
+                OpenDoorway(doorways, corridor.roomAIndex, corridor.start);
+                OpenDoorway(doorways, corridor.roomBIndex, corridor.end);
+            }
+        }
+
+        private void OpenDoorway(RoomDoorways[] doorways, int roomIndex, Vector3 doorPosition)
+        {
+            if (roomIndex < 0 || roomIndex >= doorways.Length || doorways[roomIndex] == null)
+                return;
+
+            Vector3 local = doorPosition - placedRooms[roomIndex].worldPos;
+            doorways[roomIndex].SetOpen(RoomDoorways.SideFromDirection(local), true);
+        }
+
         private static IEnumerable<int> GetGridNeighbors(int slot, int cols, int rows)
         {
             int x = slot % cols;

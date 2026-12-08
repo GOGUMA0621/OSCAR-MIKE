@@ -166,6 +166,7 @@ namespace OskarMike.MapGeneration
             if (layoutMode == MapLayoutMode.Grid)
             {
                 GenerateGrid(root);
+                ApplyRoomDoorways();
                 BuildCorridorFloor(root);
                 MapGenerated?.Invoke();
                 return;
@@ -192,6 +193,7 @@ namespace OskarMike.MapGeneration
                 }
             }
 
+            ApplyRoomDoorways();
             BuildCorridorFloor(root);
 
             LogGenerationSummary(stats);
@@ -340,7 +342,7 @@ namespace OskarMike.MapGeneration
 
             if (config.prefab != null)
             {
-                instance = Instantiate(config.prefab, worldPos, Quaternion.identity, parent);
+                instance = InstantiateRoomPrefab(config.prefab, worldPos, parent);
             }
             else if (usePlaceholdersForMissingPrefabs)
             {
