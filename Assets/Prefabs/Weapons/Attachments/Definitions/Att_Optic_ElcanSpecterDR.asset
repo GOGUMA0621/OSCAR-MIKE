@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Optic_ElcanSpecterDR
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: optic_elcan_specterdr
+  displayName: ELCAN Specter DR (4x)
+  slot: 0
+  prefab: {fileID: 1742994176320750058, guid: df2f4c020a5beb445b3653bfd5ea7ba3, type: 3}
+  compatTags:
+  - AR15_Optic
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 01
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 0.75
+    aimTime: 1.35
+    aimMoveSpeed: 0.9
+    drawTime: 1.1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 55
+    magnification: 4
+  description: "4\uBC30\uC728 \uC870\uC900\uACBD. \uC6D0\uAC70\uB9AC\uC5D0 \uAC15\uD558\uC9C0\uB9CC
+    \uC870\uC900\uC774 \uB290\uB9AC\uACE0 \uBB34\uAC81\uB2E4. \uAC00\uB2A0\uC790\uC640
+    \uD568\uAED8 \uC4F8 \uC218 \uC5C6\uB2E4."

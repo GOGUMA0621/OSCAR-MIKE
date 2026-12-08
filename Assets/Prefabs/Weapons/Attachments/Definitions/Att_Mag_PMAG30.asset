@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_Mag_PMAG30
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: mag_pmag30
+  displayName: "PMAG 30\uBC1C"
+  slot: 9
+  prefab: {fileID: 4183073047692788109, guid: dff576eacd290664593f139c17d2c0ab, type: 3}
+  compatTags:
+  - STANAG_Mag
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 0.93
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uD3F4\uB9AC\uBA38 \uD0C4\uCC3D. \uAC00\uBCBC\uC6CC \uC7AC\uC7A5\uC804\uC774
+    \uC870\uAE08 \uBE60\uB974\uB2E4."

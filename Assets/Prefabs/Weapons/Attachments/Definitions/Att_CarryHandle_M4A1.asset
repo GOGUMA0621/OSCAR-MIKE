@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bb9fc81ef9860e48b583134e155e745, type: 3}
+  m_Name: Att_CarryHandle_M4A1
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponAttachmentDefinition
+  attachmentId: carryhandle_m4a1
+  displayName: "M4A1 \uCE90\uB9AC\uD578\uB4E4"
+  slot: 1
+  prefab: {fileID: 4632352025825217910, guid: 6077af4aaa5cfdd4d8ae5899ddee7332, type: 3}
+  compatTags:
+  - M4A1_CarryHandle
+  mountOffset: {x: 0, y: 0, z: 0}
+  blocksSlots: 00
+  modifiers:
+    recoilPitch: 1
+    recoilYaw: 1
+    recoilRecovery: 1
+    hipSpread: 1
+    aimSpread: 1
+    aimTime: 1
+    aimMoveSpeed: 1
+    drawTime: 1
+    reloadTime: 1
+    magazineSize: 0
+    aimFov: 0
+    magnification: 0
+  description: "\uAC00\uB2A0\uC790 \uC77C\uCCB4\uD615 \uC190\uC7A1\uC774. \uC7A5\uCC29
+    \uC911\uC5D0\uB294 \uC870\uC900\uACBD\uC744 \uB2EC \uC218 \uC5C6\uB2E4."

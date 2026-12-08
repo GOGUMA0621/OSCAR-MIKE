@@ -3,9 +3,15 @@ using UnityEngine;
 
 namespace OskarMike.MapGeneration
 {
-    public class ProceduralMapGenerator : MonoBehaviour
+    public partial class ProceduralMapGenerator : MonoBehaviour
     {
         public event System.Action MapGenerated;
+
+        public enum MapLayoutMode
+        {
+            Grid,
+            Scatter
+        }
 
         public enum RoomPlacementShape
         {
@@ -21,6 +27,8 @@ namespace OskarMike.MapGeneration
         }
 
         [Header("Settings")]
+        [Tooltip("Grid: 격자 칸에 방을 먼저 놓고 인접 칸끼리 복도로 연결. Scatter: 기존 랜덤 위치 배치.")]
+        public MapLayoutMode layoutMode = MapLayoutMode.Grid;
         public RoomPool roomPool;
         [Min(1)] public int roomCount = 10;
         public int seed = 0;
@@ -152,6 +160,17 @@ namespace OskarMike.MapGeneration
             EffectiveSeed = stats.effectiveSeed;
 
             var root = new GameObject("GeneratedMap").transform;
+            LobbyRoomIndex = -1;
+            ServerRoomIndex = -1;
+
+            if (layoutMode == MapLayoutMode.Grid)
+            {
+                GenerateGrid(root);
+                ApplyRoomDoorways();
+                BuildCorridorFloor(root);
+                MapGenerated?.Invoke();
+                return;
+            }
 
             // 1) Place first room at origin
             var firstConfig = roomPool.PickRandom(rng);
@@ -174,6 +193,7 @@ namespace OskarMike.MapGeneration
                 }
             }
 
+            ApplyRoomDoorways();
             BuildCorridorFloor(root);
 
             LogGenerationSummary(stats);
@@ -192,6 +212,7 @@ namespace OskarMike.MapGeneration
             minStraight = Mathf.Max(0f, minStraight);
             corridorWallHeight = Mathf.Max(0.01f, corridorWallHeight);
             placeholderHeight = Mathf.Max(0.01f, placeholderHeight);
+            OnValidateGrid();
         }
 
         private bool ValidateSettings()
@@ -299,6 +320,9 @@ namespace OskarMike.MapGeneration
                 return false;
             }
 
+            if (layoutMode == MapLayoutMode.Grid && !ValidateGridSettings())
+                return false;
+
             return true;
         }
 
@@ -318,7 +342,7 @@ namespace OskarMike.MapGeneration
 
             if (config.prefab != null)
             {
-                instance = Instantiate(config.prefab, worldPos, Quaternion.identity, parent);
+                instance = InstantiateRoomPrefab(config.prefab, worldPos, parent);
             }
             else if (usePlaceholdersForMissingPrefabs)
             {

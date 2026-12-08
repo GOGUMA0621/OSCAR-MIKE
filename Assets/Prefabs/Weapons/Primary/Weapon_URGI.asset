@@ -1,0 +1,245 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08144ddec7b3c2741bca3344387d3c37, type: 3}
+  m_Name: Weapon_URGI
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponDefinition
+  weaponId: urgi
+  displayName: URG-I
+  slot: 0
+  damage: 20
+  fireInterval: 0.1
+  automatic: 1
+  range: 300
+  spreadDegrees: 0.4
+  recoilPitchCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.1698196
+      outSlope: 2.1698196
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.12148034
+    - serializedVersion: 3
+      time: 2.882522
+      value: 4.220575
+      inSlope: 0.2850929
+      outSlope: 0.2850929
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07242423
+    - serializedVersion: 3
+      time: 29.766737
+      value: 7.2360373
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  recoilYawCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4.731652
+      value: 0.39305305
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 11.522949
+      value: -1.1799195
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 20
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 25
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 30
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  recoilCurveScale: 0.92
+  recoilRandomYaw: 0.15
+  recoilRecovery: 8
+  recoilReturnRatio: 0.8
+  spreadCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.04
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 3.8600922
+      value: 0.24139404
+      inSlope: 0.055179194
+      outSlope: 0.055179194
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 12.954513
+      value: 0.7548195
+      inSlope: 0.035193756
+      outSlope: 0.035193756
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 29.828003
+      value: 1.1553024
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  patternResetTime: 0.35
+  magazineSize: 30
+  startingReserve: 90
+  reloadTime: 2.3
+  drawTime: 0.5
+  viewModelPrefab: {fileID: 3529179564560410870, guid: 69f7c709b93ea664193136e14381f429, type: 3}
+  viewOffset: {x: 0.16293262, y: -0.17826155, z: 0.47443718}
+  viewEuler: {x: 0, y: 0, z: 0}
+  viewMuzzle: {x: -0.0029292712, y: 0.06138914, z: 0.44403934}
+  viewKick: 0.04
+  sightRear: {x: -0.00293, y: 0.12926584, z: -0.15467247}
+  sightFront: {x: -0.00293, y: 0.12926584, z: 0.24526633}
+  aimEyeRelief: 0.11
+  aimViewOffset: {x: 0.0013, y: -0.122, z: 0.1}
+  aimFov: 50
+  aimTime: 0.2
+  aimSpreadMultiplier: 0.3
+  aimMoveSpeedMultiplier: 0.6
+  aimKickMultiplier: 0.35
+  worldModelPrefab: {fileID: 3529179564560410870, guid: 69f7c709b93ea664193136e14381f429, type: 3}
+  worldOffset: {x: 0.0029326198, y: 0.0117384605, z: 0.23443717}
+  worldEuler: {x: 0, y: 0, z: 0}
+  worldMuzzle: {x: -0.0029292712, y: 0.06138914, z: 0.44403934}
+  useHandGrip: 1
+  handGripOffset: {x: 0.031476155, y: 0.06516317, z: 0.2832529}
+  handGripEuler: {x: 350.0589, y: 2.5405831, z: 262.83423}
+  useSupportHandIK: 1
+  supportHandOffset: {x: -0.10076791, y: 0.038896833, z: 0.06471576}
+  supportHandEuler: {x: 7.8, y: 46.8, z: 135.6}
+  attachmentSlots:
+  - slot: 0
+    mountName: Mount_Optic
+    acceptTags:
+    - AR15_Optic
+    defaultAttachment: {fileID: 11400000, guid: 9239dd3d9b7b23d44b7a0db7ef83eb76, type: 2}
+    allowEmpty: 0
+  - slot: 1
+    mountName: Mount_RearSight
+    acceptTags:
+    - URGI_RearSight
+    defaultAttachment: {fileID: 11400000, guid: 303f9fdfff8e43741ad5fba6f21bc6b6, type: 2}
+    allowEmpty: 1
+  - slot: 2
+    mountName: Mount_FrontSight
+    acceptTags:
+    - URGI_FrontSight
+    defaultAttachment: {fileID: 11400000, guid: e3c6ad1f5fcb5c746a84517a4d75884b, type: 2}
+    allowEmpty: 1
+  - slot: 4
+    mountName: Mount_Foregrip
+    acceptTags:
+    - URGI_RailSide
+    defaultAttachment: {fileID: 0}
+    allowEmpty: 1
+  - slot: 5
+    mountName: Mount_TacticalTop
+    acceptTags:
+    - URGI_RailTop
+    defaultAttachment: {fileID: 0}
+    allowEmpty: 1
+  - slot: 6
+    mountName: Mount_TacticalSide
+    acceptTags:
+    - URGI_RailSide
+    defaultAttachment: {fileID: 0}
+    allowEmpty: 1
+  - slot: 7
+    mountName: Mount_Stock
+    acceptTags:
+    - AR15_Stock
+    defaultAttachment: {fileID: 11400000, guid: e827719e93800404cb238f82fdd1cb65, type: 2}
+    allowEmpty: 1
+  - slot: 8
+    mountName: Mount_PistolGrip
+    acceptTags:
+    - AR15_Grip
+    defaultAttachment: {fileID: 11400000, guid: dabac0aa82d5d2b408651cda36bdc3e0, type: 2}
+    allowEmpty: 0
+  - slot: 9
+    mountName: Mount_Magazine
+    acceptTags:
+    - STANAG_Mag
+    defaultAttachment: {fileID: 11400000, guid: cfb8028608355624cb81bb26e78b5ae8, type: 2}
+    allowEmpty: 0

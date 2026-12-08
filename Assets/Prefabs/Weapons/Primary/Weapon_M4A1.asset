@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08144ddec7b3c2741bca3344387d3c37, type: 3}
+  m_Name: Weapon_M4A1
+  m_EditorClassIdentifier: Assembly-CSharp::OskarMike.Weapons.WeaponDefinition
+  weaponId: m4a1
+  displayName: M4A1
+  slot: 0
+  damage: 20
+  fireInterval: 0.1
+  automatic: 1
+  range: 300
+  spreadDegrees: 0.4
+  recoilPitchCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.1698196
+      outSlope: 2.1698196
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.12148034
+    - serializedVersion: 3
+      time: 2.882522
+      value: 4.220575
+      inSlope: 0.2850929
+      outSlope: 0.2850929
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07242423
+    - serializedVersion: 3
+      time: 29.766737
+      value: 7.2360373
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  recoilYawCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4.731652
+      value: 0.39305305
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 11.522949
+      value: -1.1799195
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 20
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 25
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 30
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  recoilCurveScale: 1
+  recoilRandomYaw: 0.15
+  recoilRecovery: 8
+  recoilReturnRatio: 0.8
+  spreadCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.04
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 3.8600922
+      value: 0.24139404
+      inSlope: 0.055179194
+      outSlope: 0.055179194
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 12.954513
+      value: 0.7548195
+      inSlope: 0.035193756
+      outSlope: 0.035193756
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 29.828003
+      value: 1.1553024
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  patternResetTime: 0.35
+  magazineSize: 30
+  startingReserve: 90
+  reloadTime: 2.3
+  drawTime: 0.6
+  viewModelPrefab: {fileID: 251487744308609254, guid: 3e4c40c740b6f8b4ea2246b9508d7e3f, type: 3}
+  viewOffset: {x: 0.16293262, y: -0.17826155, z: 0.47443718}
+  viewEuler: {x: 0, y: 0, z: 0}
+  viewMuzzle: {x: -0.0029326198, y: 0.059649773, z: 0.42048043}
+  viewKick: 0.04
+  sightRear: {x: -0.0026855608, y: 0.13104977, z: -0.15467247}
+  sightFront: {x: -0.0029326198, y: 0.12309448, z: 0.24526633}
+  aimEyeRelief: 0.11
+  aimViewOffset: {x: 0.0013, y: -0.122, z: 0.1}
+  aimFov: 50
+  aimTime: 0.2
+  aimSpreadMultiplier: 0.3
+  aimMoveSpeedMultiplier: 0.6
+  aimKickMultiplier: 0.35
+  worldModelPrefab: {fileID: 251487744308609254, guid: 3e4c40c740b6f8b4ea2246b9508d7e3f, type: 3}
+  worldOffset: {x: 0.0029326198, y: 0.0117384605, z: 0.23443717}
+  worldEuler: {x: 0, y: 0, z: 0}
+  worldMuzzle: {x: -0.0029326198, y: 0.059649773, z: 0.42048043}
+  useHandGrip: 1
+  handGripOffset: {x: 0.031476155, y: 0.06516317, z: 0.2832529}
+  handGripEuler: {x: 350.0589, y: 2.5405831, z: 262.83423}
+  useSupportHandIK: 1
+  supportHandOffset: {x: -0.10076791, y: 0.038896833, z: 0.06471576}
+  supportHandEuler: {x: 7.8, y: 46.8, z: 135.6}
+  attachmentSlots:
+  - slot: 0
+    mountName: Mount_Optic
+    acceptTags:
+    - AR15_Optic
+    defaultAttachment: {fileID: 0}
+    allowEmpty: 1
+  - slot: 1
+    mountName: Mount_RearSight
+    acceptTags:
+    - M4A1_CarryHandle
+    defaultAttachment: {fileID: 11400000, guid: 3274c9518d957c64fad4504ee2135a2a, type: 2}
+    allowEmpty: 1
+  - slot: 7
+    mountName: Mount_Stock
+    acceptTags:
+    - AR15_Stock
+    defaultAttachment: {fileID: 11400000, guid: b3d17007b268249468d0c3f533d8e4b2, type: 2}
+    allowEmpty: 1
+  - slot: 8
+    mountName: Mount_PistolGrip
+    acceptTags:
+    - AR15_Grip
+    defaultAttachment: {fileID: 11400000, guid: ac8d8096d77e42c43a7074ff5dd36ce8, type: 2}
+    allowEmpty: 0
+  - slot: 9
+    mountName: Mount_Magazine
+    acceptTags:
+    - STANAG_Mag
+    defaultAttachment: {fileID: 11400000, guid: 2082191760d54d44b9f7e3df9b506ad4, type: 2}
+    allowEmpty: 0
